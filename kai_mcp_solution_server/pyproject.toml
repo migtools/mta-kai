@@ -58,7 +58,12 @@ dependencies = [
   # cross-origin redirect) and CVE-2026-142020 (unbounded line buffering)
   # are both fixed in httpx2 2.18.0.
   "httpx2>=2.18.0",
-  "langgraph-sdk>=0.4.4",
+  # langgraph-sdk 0.4.17 and langsmith 0.16.12 serialize with meteorjson
+  # (Trail of Bits' temporary fork) instead of orjson, whose 3.10.6-3.13.0
+  # line is unfixed for CVE-2026-120506 and CVE-2026-111182. The floors
+  # keep the sync from resolving back onto orjson.
+  "langgraph-sdk>=0.4.17",
+  "langsmith>=0.16.12",
   "mcp>=1.30.0",
   "python-dotenv>=1.2.2",
   "python-multipart>=0.0.27",
